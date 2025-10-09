@@ -1,7 +1,10 @@
 "use client";
 import Link from 'next/link';
 import {useState, useEffect} from 'react'
-
+import YoutubeCard from '@/components/YouTubeEmbed';
+import Quiz from '@/components/Quiz';
+import Poll from '@/components/Poll';
+import Contact from '@/components/contact';
 
 
 
@@ -61,6 +64,46 @@ useEffect(() => {
 }, [])
 
 
+const videos = [
+    {
+      videoId: "dQw4w9WgXcQ", // YouTube video ID
+      category: "SPORTS",
+      title: "Amazing Football Highlights",
+      description: "Watch the best football goals of the season."
+    },
+    {
+      videoId: "3fumBcKC6RE",
+      category: "BASKETBALL",
+      title: "Top NBA Plays",
+      description: "The most incredible NBA plays this week."
+    },
+    {
+      videoId: "lXMskKTw3Bc",
+      category: "INTERVIEW",
+      title: "Post-Match Interview",
+      description: "Exclusive interview with the winning coach."
+    },
+    {
+      videoId: "dQw4w9WgXcQ", // YouTube video ID
+      category: "SPORTS",
+      title: "Amazing Football Highlights",
+      description: "Watch the best football goals of the season."
+    },
+    {
+      videoId: "3fumBcKC6RE",
+      category: "BASKETBALL",
+      title: "Top NBA Plays",
+      description: "The most incredible NBA plays this week."
+    },
+    {
+      videoId: "lXMskKTw3Bc",
+      category: "INTERVIEW",
+      title: "Post-Match Interview",
+      description: "Exclusive interview with the winning coach."
+    }
+  ];
+
+
 
   return (
     <div className="">
@@ -84,15 +127,79 @@ useEffect(() => {
                 <div className='bg-gray-50 rounded-xl shadow-md hover:shadow-xl hover:scale-105 transition-transform duration-300 overflow-hidden flex flex-col'>
                 <img width={500} height={300} src={latestNews.image_url || "/images/hero.jpeg"} className='w-full h-40 object-cover'/>
                 <div>
-                  <span className='px-3 mt-2 text-xs font-medium text-gray-500 mb-2 uppercase'>{latestNews.category}</span>
+                  <span className='px-3 text-xs font-medium text-gray-500 mb-2 uppercase'>{latestNews.category}</span>
                   <h2 className='px-3 py-1 text-base font-semibold text-gray-900 leading-snug line-clamp-2'>{latestNews.title}</h2>
                   <p className='px-3 line-clamp-2 leading-relaxed text-sm'>{latestNews.description}</p>
                 </div>
-                
                 </div>
               </Link>
             )
           })}</div>
+          <div className="mt-17 px-10 font-extrabold">
+            <h2>Highlights</h2>
+          </div>
+
+          <div className="mt-17 px-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 cursor-pointer">
+            {videos.map((video, index) => (
+            <YoutubeCard
+            key={index}
+            videoId={video.videoId}
+            category={video.category}
+            title={video.title}
+            description={video.description}
+           />
+          ))}
+          </div>
+
+          <div className="mt-17 px-10 font-extrabold">
+            <h2>Fans Forum</h2>
+          </div>
+
+          <div className="mt-15
+      flex flex-col md:flex-row 
+      justify-center items-center md:items-start 
+      gap-8 md:gap-12 
+      w-full max-w-6xl mx-auto
+    ">
+              <div className="flex-1 w-full max-w-xl">
+                <Quiz />
+             </div>
+                  <div className="w-[350px]">
+                    <Poll />
+                  </div>
+              </div>
+
+          <div className="mt-17 px-10 font-extrabold">
+            <h2>Contact Us</h2>
+          </div>
+
+          <div className='mt-17'>
+            <Contact/>
+          </div>
+
+          <div className='bg-black h-30'>
+            <div className='flex justify-center'>
+              <h3 className='text-white mt-5 text-2xl font-medium'>The Sports Wire</h3>
+            </div>
+
+            <div className='flex justify-center text-white mt-7 opacity-80 space-x-3 text-sm'>
+              <a href='#'>Terms OF Use</a>
+              <span className="inline-block border-l border-gray-500 opacity-50 h-4 mx-2"></span>
+              <a href='#'>Cookies</a>
+              <span className="inline-block border-l border-gray-500 opacity-50 h-4 mx-2"></span>
+              <a href='#'>About Sports Wire</a>
+              <span className="inline-block border-l border-gray-500 opacity-50 h-4 mx-2"></span>
+              <a href='#'>Contact Us</a>
+              <span className="inline-block border-l border-gray-500 opacity-50 h-4 mx-2"></span>
+              <a href='#'>Advertise With Us</a>
+            </div>
+
+             <div className="text-gray-500 text-center text-xs py-3  mt-4 bg-black">
+    <p>
+      © {new Date().getFullYear()} The Sports Wire. The Sports Wire is not responsible for external content.
+    </p>
+  </div>
+          </div>
     </div>
   );
 }
