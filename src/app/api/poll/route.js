@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
 import { connectMongoDB } from "../../../../lib/connect";
-import Vote from "@models/Vote";
+import Vote from "../../../../models/Vote";
 
 // ✅ POST — record a vote
 export async function POST(req) {
   try {
     await connectMongoDB();
+
     const { option, userId } = await req.json();
 
     if (!option || !userId) {
@@ -22,8 +23,8 @@ export async function POST(req) {
 
     return NextResponse.json({ success: true });
   } catch (error) {
-    console.error(error);
-    return NextResponse.json({ error: "Server error" }, { status: 500 });
+    console.error("Poll API Error:", error);
+    return NextResponse.json({ error: error.message }, { status: 500 });
   }
 }
 
@@ -38,24 +39,24 @@ export async function GET() {
     }
 
     // Count votes by option
-    const counts = votes.reduce((acc, v) => {
-      acc[v.option] = (acc[v.option] || 0) + 1;
+    const counts = votes.reduce((acc, { option }) => {
+      acc[option] = (acc[option] || 0) + 1;
       return acc;
     }, {});
 
     const total = votes.length || 0;
 
-    // Calculate percentages
+    // ✅ Calculate percentages and return array
     const results = Object.entries(counts).map(([option, count]) => ({
-  option,
-  count,
-  percentage: total === 0 ? 0 : ((count / total) * 100).toFixed(1),
-}));
+      option,
+      count,
+      percentage: total === 0 ? 0 : ((count / total) * 100).toFixed(1),
+    }));
 
-
-    return NextResponse.json({ results, total });
+    // ✅ FIXED: return the array, not the object
+    return NextResponse.json({ results });
   } catch (error) {
-    console.error(error);
-    return NextResponse.json({ error: "Failed to fetch results" }, { status: 500 });
+    console.error("Poll GET Error:", error);
+    return NextResponse.json({ error: error.message }, { status: 500 });
   }
 }

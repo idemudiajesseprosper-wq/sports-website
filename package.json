@@ -13,6 +13,7 @@
     "@tailwindcss/line-clamp": "^0.4.4",
     "dotenv": "^17.2.3",
     "framer-motion": "^12.23.22",
+    "lucide-react": "^0.545.0",
     "mongoose": "^8.18.1",
     "next": "15.5.2",
     "nodemailer": "^7.0.9",

@@ -15,16 +15,16 @@ const [nav, setNav] = useState(false);
    <div className="flex justify-between h-15  items-center px-10">
         <span className="text-2xl font-bold">The Sports Wire</span>
 
-        <div className="md:hidden cursor-pointer" onClick={toggleNav}>  
+        <div className="md:hidden cursor-pointer ml-auto" onClick={toggleNav}>  
           <IoMdMenu className="text-4xl"/>
         </div>
 
         <nav className="hidden md:block">
           <ul className="flex gap-5">
-            <li><Link href="/" className='relative after:absolute after:left-1/2 after:-translate-x-1/2 after:-bottom-1 after:h-[3px] after:w-0 after:bg-gray-600 after:transition-all after:duration-300 hover:after:w-full'>Home</Link></li>
-            <li><Link href="/" className='relative after:absolute after:left-1/2 after:-translate-x-1/2 after:-bottom-1 after:h-[3px] after:w-0 after:bg-gray-600 after:transition-all after:duration-300 hover:after:w-full'>News</Link></li>
-            <li><Link href="/" className='relative after:absolute after:left-1/2 after:-translate-x-1/2 after:-bottom-1 after:h-[3px] after:w-0 after:bg-gray-600 after:transition-all after:duration-300 hover:after:w-full'>Scores</Link></li>
-            <li><Link href="/" className='relative after:absolute after:left-1/2 after:-translate-x-1/2 after:-bottom-1 after:h-[3px] after:w-0 after:bg-gray-600 after:transition-all after:duration-300 hover:after:w-full'>Contact</Link></li>
+            <li><Link href="/" className='relative after:absolute after:left-1/2 after:-translate-x-1/2 after:-bottom-1 after:h-[3px] after:w-0 after:bg-gray-600 after:transition-all after:duration-300 hover:after:w-full font-sans'>Home</Link></li>
+            <li><Link href="#news" className='relative after:absolute after:left-1/2 after:-translate-x-1/2 after:-bottom-1 after:h-[3px] after:w-0 after:bg-gray-600 after:transition-all after:duration-300 hover:after:w-full'>News</Link></li>
+            <li><Link href="#Fans Forum" className='relative after:absolute after:left-1/2 after:-translate-x-1/2 after:-bottom-1 after:h-[3px] after:w-0 after:bg-gray-600 after:transition-all after:duration-300 hover:after:w-full'>Fans Forum</Link></li>
+            <li><Link href="#contact us" className='relative after:absolute after:left-1/2 after:-translate-x-1/2 after:-bottom-1 after:h-[3px] after:w-0 after:bg-gray-600 after:transition-all after:duration-300 hover:after:w-full'>Contact</Link></li>
           </ul>
         </nav>
 
@@ -35,15 +35,17 @@ const [nav, setNav] = useState(false);
           </div>
           <ul className="flex flex-col gap-2 ">
             <li><Link href="/">Home</Link></li>
-            <li><Link href="/">News</Link></li>
-            <li><Link href="/">Scores</Link></li>
-            <li><Link href="/">Contact</Link></li>
+            <li><Link href="#news">News</Link></li>
+            <li><Link href="#Fans Forum">Fans Forum</Link></li>
+            <li><Link href="#contact us">Contact</Link></li>
           </ul>
         </nav>
         
         
-
-        <button className="text-lg ">Search</button>
+        <a href="#highlights" className="hidden md:block">
+          <button className="text-lg cursor-pointer">Watch Highlighs</button>
+        </a>
+        
       </div>
   )
 }

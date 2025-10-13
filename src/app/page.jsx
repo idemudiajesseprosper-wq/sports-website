@@ -5,6 +5,7 @@ import YoutubeCard from '@/components/YouTubeEmbed';
 import Quiz from '@/components/Quiz';
 import Poll from '@/components/Poll';
 import Contact from '@/components/contact';
+import BackToTop from '@/components/BackToTop';
 
 
 
@@ -107,15 +108,17 @@ const videos = [
 
   return (
     <div className="">
-      <div className="w-full h-screen bg-black bg-[url('/images/hero.jpeg')] bg-cover bg-center relative flex items-center px-10 ">
+      <div className="h-screen bg-black bg-[url('/images/hero.jpeg')] bg-cover bg-center relative flex items-center px-10 overflow-x-hidden">
         <div className="absolute z-10 bg-black/50 inset-0" ></div>
         <div className="z-10 text-white relative max-w-lg space-y-5">
           <h2 className="text-6xl font-bold">The Sports Wire <br /> Your Sports Plug.</h2>
           <p className="text-sm max-w-md text-slate-300">The Sports Wire is your trusted source for breaking sports news and expert analysis.Covering football, bsketball, tennis, and more.</p>
-          <button className="px-10 py-2 bg-white text-black font-extrabold cursor-pointer hover:bg hover:scale-110 transition duration-300 ease-in-out">Explore</button>
+          <a href="#news">
+            <button className="px-10 py-2 bg-white text-black font-extrabold cursor-pointer hover:bg hover:scale-110 transition duration-300 ease-in-out">Explore</button>
+          </a>
         </div>
       </div>
-      <div className="mt-17 px-10 font-extrabold">
+      <div id='news' className="mt-17 px-10 font-extrabold">
         <h2>Latest News</h2>
         
       </div>
@@ -123,7 +126,7 @@ const videos = [
           {news.map((latestNews,id) => {
 
             return(
-              <Link href={latestNews.link} key={id} className=''>
+              <Link href={latestNews.link} key={id} target="_blank">
                 <div className='bg-gray-50 rounded-xl shadow-md hover:shadow-xl hover:scale-105 transition-transform duration-300 overflow-hidden flex flex-col'>
                 <img width={500} height={300} src={latestNews.image_url || "/images/hero.jpeg"} className='w-full h-40 object-cover'/>
                 <div>
@@ -135,7 +138,7 @@ const videos = [
               </Link>
             )
           })}</div>
-          <div className="mt-17 px-10 font-extrabold">
+          <div id='highlights' className="mt-17 px-10 font-extrabold">
             <h2>Highlights</h2>
           </div>
 
@@ -151,7 +154,7 @@ const videos = [
           ))}
           </div>
 
-          <div className="mt-17 px-10 font-extrabold">
+          <div id='Fans Forum' className="mt-17 px-10 font-extrabold">
             <h2>Fans Forum</h2>
           </div>
 
@@ -169,7 +172,7 @@ const videos = [
                   </div>
               </div>
 
-          <div className="mt-17 px-10 font-extrabold">
+          <div id='contact us' className="mt-17 px-10 font-extrabold">
             <h2>Contact Us</h2>
           </div>
 
@@ -177,28 +180,38 @@ const videos = [
             <Contact/>
           </div>
 
+          <div>
+            <BackToTop/>
+          </div>
+
           <div className='bg-black h-30'>
-            <div className='flex justify-center'>
-              <h3 className='text-white mt-5 text-2xl font-medium'>The Sports Wire</h3>
-            </div>
+            <div className="bg-black text-white py-8 px-4">
+  {/* Footer Title */}
+  <h3 className="text-center text-2xl font-medium mb-6">The Sports Wire</h3>
 
-            <div className='flex justify-center text-white mt-7 opacity-80 space-x-3 text-sm'>
-              <a href='#'>Terms OF Use</a>
-              <span className="inline-block border-l border-gray-500 opacity-50 h-4 mx-2"></span>
-              <a href='#'>Cookies</a>
-              <span className="inline-block border-l border-gray-500 opacity-50 h-4 mx-2"></span>
-              <a href='#'>About Sports Wire</a>
-              <span className="inline-block border-l border-gray-500 opacity-50 h-4 mx-2"></span>
-              <a href='#'>Contact Us</a>
-              <span className="inline-block border-l border-gray-500 opacity-50 h-4 mx-2"></span>
-              <a href='#'>Advertise With Us</a>
-            </div>
+  {/* Links Section */}
+  <div className="flex flex-wrap justify-center items-center gap-3 text-sm text-gray-300 mb-4">
+    <a href="#" className="hover:text-white transition">Terms of Use</a>
+    <span className="hidden sm:inline-block border-l border-gray-600 h-4"></span>
 
-             <div className="text-gray-500 text-center text-xs py-3  mt-4 bg-black">
-    <p>
-      © {new Date().getFullYear()} The Sports Wire. The Sports Wire is not responsible for external content.
-    </p>
+    <a href="#" className="hover:text-white transition">Cookies</a>
+    <span className="hidden sm:inline-block border-l border-gray-600 h-4"></span>
+
+    <a href="#" className="hover:text-white transition">About Sports Wire</a>
+    <span className="hidden sm:inline-block border-l border-gray-600 h-4"></span>
+
+    <a href="#" className="hover:text-white transition">Contact Us</a>
+    <span className="hidden sm:inline-block border-l border-gray-600 h-4"></span>
+
+    <a href="#" className="hover:text-white transition">Advertise With Us</a>
   </div>
+
+  {/* Copyright */}
+  <p className="text-center text-xs text-gray-500 leading-relaxed">
+    © {new Date().getFullYear()} The Sports Wire. The Sports Wire is not responsible for external content.
+  </p>
+</div>
+
           </div>
     </div>
   );
