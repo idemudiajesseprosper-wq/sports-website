@@ -22,7 +22,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable}  ${montserrat.variable} antialiased  bg-white min-h-screen text-[#36454f] relative overflow-x-clip`} 
+        className={`${geistSans.variable}  ${montserrat.variable} antialiased  bg-white min-h-screen text-[#36454f] relative overflow-x-hidden`} 
       >
         <Header/>
         <div className="">

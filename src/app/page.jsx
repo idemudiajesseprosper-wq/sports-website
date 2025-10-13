@@ -108,21 +108,21 @@ const videos = [
 
   return (
     <div className="">
-      <div className="h-screen bg-black bg-[url('/images/hero.jpeg')] bg-cover bg-center relative flex items-center px-10 ">
+      <div className="h-screen bg-black bg-[url('/images/hero.jpeg')] bg-cover bg-center relative flex items-center px-6 sm:px-6 md:px-10 ">
         <div className="absolute z-10 bg-black/50 inset-0" ></div>
         <div className="z-10 text-white relative max-w-lg space-y-5">
           <h2 className="text-6xl font-bold">The Sports Wire <br /> Your Sports Plug.</h2>
           <p className="text-sm max-w-md text-slate-300">The Sports Wire is your trusted source for breaking sports news and expert analysis.Covering football, bsketball, tennis, and more.</p>
           <a href="#news">
-            <button className="px-10 py-2 bg-white text-black font-extrabold cursor-pointer hover:bg hover:scale-110 transition duration-300 ease-in-out">Explore</button>
+            <button className="px-6 sm:px-6 md:px-10 py-2 bg-white text-black font-extrabold cursor-pointer hover:bg hover:scale-110 transition duration-300 ease-in-out">Explore</button>
           </a>
         </div>
       </div>
-      <div id='news' className="mt-17 px-10 font-extrabold">
+      <div id='news' className="mt-17 px-6 sm:px-6 md:px-10 font-extrabold">
         <h2>Latest News</h2>
         
       </div>
-      <div className='grid grid-cols-1 mt-17 px-10 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4'>
+      <div className='grid grid-cols-1 mt-17 px-6 sm:px-6 md:px-10 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4'>
           {news.map((latestNews,id) => {
 
             return(
@@ -138,11 +138,11 @@ const videos = [
               </Link>
             )
           })}</div>
-          <div id='highlights' className="mt-17 px-10 font-extrabold">
+          <div id='highlights' className="mt-17 px-6 sm:px-6 md:px-10 font-extrabold">
             <h2>Highlights</h2>
           </div>
 
-          <div className="mt-17 px-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 cursor-pointer">
+          <div className="mt-17 px-11 sm:px-6 md:px-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 cursor-pointer">
             {videos.map((video, index) => (
             <YoutubeCard
             key={index}
@@ -154,7 +154,7 @@ const videos = [
           ))}
           </div>
 
-          <div id='Fans Forum' className="mt-17 px-10 font-extrabold">
+          <div id='Fans Forum' className="mt-17 px-6 sm:px-6 md:px-10 font-extrabold">
             <h2>Fans Forum</h2>
           </div>
 
@@ -167,12 +167,12 @@ const videos = [
               <div className="flex-1 w-full max-w-xl">
                 <Quiz />
              </div>
-                  <div className="w-[350px]">
+                  <div className="w-full max-w-sm">
                     <Poll />
                   </div>
               </div>
 
-          <div id='contact us' className="mt-17 px-10 font-extrabold">
+          <div id='contact us' className="mt-17 px-6 sm:px-6 md:px-10 font-extrabold">
             <h2>Contact Us</h2>
           </div>
 
