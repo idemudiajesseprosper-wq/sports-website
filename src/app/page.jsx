@@ -108,7 +108,7 @@ const videos = [
 
   return (
     <div className="">
-      <div className="h-screen bg-black bg-[url('/images/hero.jpeg')] bg-cover bg-center relative flex items-center px-10 overflow-x-hidden">
+      <div className="h-screen bg-black bg-[url('/images/hero.jpeg')] bg-cover bg-center relative flex items-center px-10 ">
         <div className="absolute z-10 bg-black/50 inset-0" ></div>
         <div className="z-10 text-white relative max-w-lg space-y-5">
           <h2 className="text-6xl font-bold">The Sports Wire <br /> Your Sports Plug.</h2>
