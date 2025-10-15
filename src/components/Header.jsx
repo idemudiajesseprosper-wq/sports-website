@@ -24,7 +24,8 @@ export default function Header() {
   }, [nav]);
 
   return (
-    <header className="flex justify-between items-center h-15 px-6 sm:px-6 md:px-10 relative z-30">
+    <div className="fixed top-0 left-0 w-full z-50 bg-white/90 backdrop-blur-md shadow-sm">
+      <header className="flex justify-between items-center h-15 px-6 sm:px-6 md:px-10 relative z-30">
       {/* Logo */}
       <span className="text-2xl font-bold">The Sports Wire</span>
 
@@ -102,5 +103,7 @@ export default function Header() {
         <button className="text-lg cursor-pointer">Watch Highlights</button>
       </a>
     </header>
+    </div>
+    
   );
 }

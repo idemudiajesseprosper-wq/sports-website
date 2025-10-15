@@ -67,40 +67,40 @@ useEffect(() => {
 
 const videos = [
     {
-      videoId: "dQw4w9WgXcQ", // YouTube video ID
+      videoId: "hrO37SOX05k", // YouTube video ID
       category: "SPORTS",
-      title: "Amazing Football Highlights",
+      title: "The Best Gosls of the Premier League Season So Far!!",
       description: "Watch the best football goals of the season."
     },
     {
-      videoId: "3fumBcKC6RE",
+      videoId: "KMTamXQK2i8",
+      category: "FOOTBALL",
+      title: "Review the Previous Premier League Gameweek 7 All Goals!!, Before Gameweek 8",
+      description: "Premier League Gameweek 7 Round Up."
+    },
+    {
+      videoId: "Uvd67MIYBaM",
       category: "BASKETBALL",
-      title: "Top NBA Plays",
-      description: "The most incredible NBA plays this week."
+      title: "Luka Dončić Makes His Preseason Debut!!",
+      description: "Elite hoops from Doncic."
     },
     {
-      videoId: "lXMskKTw3Bc",
-      category: "INTERVIEW",
-      title: "Post-Match Interview",
-      description: "Exclusive interview with the winning coach."
+      videoId: "rZ1e9G-SHOA", // YouTube video ID
+      category: "BASKETBAL",
+      title: "NBA's Top 10 Plays Of The Night | October 14, 2025",
+      description: "10 of the best plays from last night hoops!!."
     },
     {
-      videoId: "dQw4w9WgXcQ", // YouTube video ID
-      category: "SPORTS",
-      title: "Amazing Football Highlights",
-      description: "Watch the best football goals of the season."
+      videoId: "bXQtwB9zeS8",
+      category: "FOOTBALL",
+      title: "Extended Highlights: Liverpool 2-2 Manchester United",
+      description: "Revisit their last meeting before sunday's clash."
     },
     {
-      videoId: "3fumBcKC6RE",
-      category: "BASKETBALL",
-      title: "Top NBA Plays",
-      description: "The most incredible NBA plays this week."
-    },
-    {
-      videoId: "lXMskKTw3Bc",
-      category: "INTERVIEW",
-      title: "Post-Match Interview",
-      description: "Exclusive interview with the winning coach."
+      videoId: "rnSVLKbQihs",
+      category: "FOOTBALL",
+      title: "Nigeria vs Benin (4-0) | 2026 World Cup African Qualifiers",
+      description: "Super eagles clinch playoffs spot with crucial win."
     }
   ];
 

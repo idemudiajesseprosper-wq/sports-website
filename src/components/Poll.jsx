@@ -40,10 +40,10 @@ export default function Poll() {
 
   return (
     <div className="bg-white rounded-2xl shadow-md p-6 w-full max-w-md mx-auto mt-10">
-      <h2 className="text-2xl font-bold mb-4 text-center">🔥 Who will win this week?</h2>
+      <h2 className="text-2xl font-bold mb-4 text-center">🔥 Who will win this massive clash between these two great rivals!! </h2>
 
       <div className="flex flex-col gap-3">
-        {["Manchester United", "Team B", "Draw"].map((opt) => (
+        {["Manchester United", "Livrpool", ].map((opt) => (
           <label
             key={opt}
             className={`flex justify-between items-center border rounded-xl p-3 cursor-pointer ${
